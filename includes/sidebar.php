@@ -23,7 +23,7 @@
             </li>
 
             <li>
-                <a href="auth/logout.php">
+                <a href="#" onclick="event.preventDefault(); alert('Logout is not implemented yet.');">
                     Logout
                 </a>
             </li>

@@ -53,7 +53,73 @@ document.addEventListener("DOMContentLoaded", function () {
         loadPage(url);
     });
 
-    // Load dashboard when application starts
+    // Handle AJAX form submissions
+document.addEventListener("submit", async function (event) {
+
+    const form = event.target;
+
+    if (!form.matches(".ajax-form")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const messageBox = document.getElementById("form-message");
+    const submitButton = form.querySelector('[type="submit"]');
+
+    if (!messageBox) {
+        console.error("Form message container is missing.");
+        return;
+    }
+
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+
+    messageBox.className = "";
+    messageBox.textContent = "Processing...";
+
+    try {
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            messageBox.className = "success";
+            messageBox.textContent = result.message;
+
+            form.reset();
+
+        } else {
+
+            messageBox.className = "error";
+            messageBox.textContent =
+                result.message || "Submission failed.";
+
+        }
+
+    } catch (error) {
+
+        messageBox.className = "error";
+        messageBox.textContent = "Unable to submit the form.";
+
+        console.error(error);
+
+    } finally {
+
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
+
+    }
+
+});
     loadPage("test-pages/dashboard.php");
 
 });

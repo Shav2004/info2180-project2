@@ -2,19 +2,30 @@
     <nav>
         <ul>
             <li>
-                <a href="contacts/dashboard.php">Home</a>
+                <a href="test-pages/dashboard.php"
+                   class="nav-link active">
+                    Home
+                </a>
             </li>
 
             <li>
-                <a href="contacts/add-contact.php">New Contact</a>
+                <a href="test-pages/new-contact.php"
+                   class="nav-link">
+                    New Contact
+                </a>
             </li>
 
             <li>
-                <a href="users/view-users.php">Users</a>
+                <a href="test-pages/users.php"
+                   class="nav-link">
+                    Users
+                </a>
             </li>
 
             <li>
-                <a href="auth/logout.php">Logout</a>
+                <a href="auth/logout.php">
+                    Logout
+                </a>
             </li>
         </ul>
     </nav>

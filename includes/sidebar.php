@@ -23,8 +23,9 @@
             </li>
 
             <li>
-                <a href="#" onclick="event.preventDefault(); alert('Logout is not implemented yet.');">
-                    Logout
+                <<li>
+                    <a href="api/logout.php" id="sidebar-logout-link" onclick="event.preventDefault(); fetch('api/logout.php', { method: 'POST' }).finally(() => { window.location.href = 'login.php'; });">Logout</a>
+                </li>
                 </a>
             </li>
         </ul>

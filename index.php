@@ -9,26 +9,37 @@ $userRole = htmlspecialchars($_SESSION['user_role'] ?? 'Member', ENT_QUOTES, 'UT
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — Dolphin CRM</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dolphin CRM</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/app.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <h1>Dolphin CRM Dashboard</h1>
-    <p>Signed in as <strong><?= $userName ?></strong> (<?= $userRole ?>)</p>
-    <button id="logout-btn" type="button">Log Out</button>
-  </header>
 
-  <main>
-    <p>Authentication is active and your session is verified.</p>
-  </main>
+    <?php include 'includes/header.php'; ?>
 
-  <script>
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      await fetch('api/logout.php', { method: 'POST' });
-      window.location.href = 'login.php';
-    });
-  </script>
+    <div class="container">
+
+        <?php include 'includes/sidebar.php'; ?>
+
+        <main id="main-content">
+            <h1>Dashboard</h1>
+            <p>Signed in as <strong><?= $userName ?></strong> (<?= $userRole ?>)</p>
+            <button id="logout-btn" type="button">Log Out</button>
+        </main>
+
+    </div>
+
+    <script>
+        document.getElementById('logout-btn')?.addEventListener('click', async () => {
+            await fetch('api/logout.php', { method: 'POST' });
+            window.location.href = 'login.php';
+        });
+    </script>
+
 </body>
 </html>

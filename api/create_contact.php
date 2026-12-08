@@ -21,7 +21,7 @@ $type = trim($_POST["type"]?? "");
 $assignedTo = trim($_POST["assigned_to"]?? "");
 $createdBy = (int)$_SESSION["user_id"];
 
-$allowedTitles = ["Mr.","Ms.","Mrs","Dr","Prof"];
+$allowedTitles = ["Mr","Ms","Mrs","Dr","Prof"];
 $allowedTypes =  ["Sales Lead","Support"];
 $errors = [];
 
@@ -37,7 +37,7 @@ if($lastname == "" || mb_strlen($lastname) > 100) {
     $errors[] = "Please enter a valid lastname(Max 100 characters).";
 }
 
-if(!filter_var($email, FILTER_VALIDATE_EMAIL || mb_strlen($email) > 150)) {
+if(!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150){
     $errors[] = "Please enter a valid email address.Max 150 characters.";
 }
 
@@ -53,7 +53,7 @@ if(!in_array($type, $allowedTypes, true)) {
     $errors[] = "Contact type must be Sales Lead or Support.";
 }
 
-if($assignedTo == "" || ctype_digit($assignedTo)) {
+if($assignedTo == "" || !ctype_digit($assignedTo)) {
     $errors[] = "Please enter a valid assigned user.";
 }
 
@@ -69,7 +69,7 @@ try {
 
     if (!$userCheck->fetch()) {
         http_response_code(404);
-        echo json_encode(["success" => false, "error" => ["User does not exist."]]);
+        echo json_encode(["success" => false, "errors" => ["User does not exist."]]);
         exit;
     }
 

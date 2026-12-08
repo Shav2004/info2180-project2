@@ -23,7 +23,7 @@
             </li>
 
             <li>
-                <<li>
+                <li>
                     <a href="api/logout.php" id="sidebar-logout-link" onclick="event.preventDefault(); fetch('api/logout.php', { method: 'POST' }).finally(() => { window.location.href = 'login.php'; });">Logout</a>
                 </li>
                 </a>

@@ -86,7 +86,11 @@ async function fetchContacts(filter = 'all') {
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(fullName)}</strong></td>
+                    <td>
+                        <a href="#" class="view-contact-link contact-name-link" data-id="${c.id}">
+                            <strong>${escapeHtml(fullName)}</strong>
+                        </a>
+                    </td>
                     <td>${escapeHtml(c.email)}</td>
                     <td>${escapeHtml(c.company)}</td>
                     <td><span class="badge ${badgeClass}">${escapeHtml(badgeLabel)}</span></td>
@@ -95,7 +99,6 @@ async function fetchContacts(filter = 'all') {
             `;
         }).join('');
 
-        // Wire up "View" links for Member 4's Contact Details view
         tbody.querySelectorAll('.view-contact-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();

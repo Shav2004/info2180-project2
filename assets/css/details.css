@@ -1,0 +1,16 @@
+/* Contact Details & Notes (Liam Elliott) */
+.details-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.details-header h1 { margin-bottom: 4px; }
+.details-meta { color: #555; font-size: 0.9rem; line-height: 1.5; margin: 0; }
+.details-actions { display: flex; gap: 10px; }
+.details-actions .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+.details-grid p { margin: 4px 0 0; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+.notes-section { margin-top: 20px; }
+.note { border-bottom: 1px solid #e3e3e3; padding: 12px 0; }
+.note-author { font-weight: bold; margin: 0 0 4px; }
+.note-comment { margin: 0 0 4px; white-space: normal; word-wrap: break-word; }
+.note-date { color: #777; font-size: 0.85rem; margin: 0; }
+#note-form { margin-top: 16px; }
+#note-form textarea { width: 100%; box-sizing: border-box; }

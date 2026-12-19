@@ -5,6 +5,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // Function to load pages using AJAX
     async function loadPage(url) {
 
+        if (url === "test-pages/dashboard.php" && typeof loadDashboard === "function") {
+            loadDashboard("#main-content");
+            return;
+        }
+
+        if (url === "test-pages/new-contact.php" && typeof loadNewContactForm === "function") {
+            loadNewContactForm("#main-content");
+            return;
+        }
+
         mainContent.innerHTML = "<p>Loading...</p>";
 
         try {

@@ -15,6 +15,7 @@ $userRole = htmlspecialchars($_SESSION['user_role'] ?? 'Member', ENT_QUOTES, 'UT
     <title>Dolphin CRM</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src = "assets/js/dashboard_contact.js" defer></script>
     <script src="assets/js/app.js" defer></script>
 </head>
 

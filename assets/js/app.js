@@ -2,17 +2,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const mainContent = document.getElementById("main-content");
 
-    // Function to load pages using AJAX
     async function loadPage(url) {
 
-        if (url === "test-pages/dashboard.php" && typeof loadDashboard === "function") {
+        if (url === "dashboard" ||
+            url === "test-pages/dashboard.php") {
+
             loadDashboard("#main-content");
             return;
         }
 
-        if (url === "test-pages/new-contact.php" && typeof loadNewContactForm === "function") {
+        if (url === "new-contact" ||
+            url === "test-pages/new-contact.php") {
+
             loadNewContactForm("#main-content");
             return;
+        }
+
+        if (url === "test-pages/users.php") {
+            url = "users.php";
         }
 
         mainContent.innerHTML = "<p>Loading...</p>";
@@ -21,115 +28,75 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const response = await fetch(url);
 
+            if (response.status === 401) {
+                window.location.href = "login.php";
+                return;
+            }
+
+            if (response.status === 403) {
+                mainContent.innerHTML =
+                    '<p class="error">Access denied.</p>';
+                return;
+            }
+
             if (!response.ok) {
                 throw new Error("Unable to load page.");
             }
 
-            const data = await response.text();
+            mainContent.innerHTML = await response.text();
 
-            mainContent.innerHTML = data;
+            if (url === "users.php") {
+                await loadUsers();
+            }
+
+            if (url === "new_user.php") {
+                initializeNewUserForm();
+            }
 
         } catch (error) {
 
             mainContent.innerHTML =
-                '<div class="error">Unable to load the requested page.</div>';
+                '<p class="error">Unable to load page.</p>';
 
             console.error(error);
         }
     }
 
-    // Handle navigation links
     document.addEventListener("click", function (event) {
 
         const link = event.target.closest(".nav-link");
 
-        if (!link) {
-            return;
-        }
+        if (!link) return;
 
         event.preventDefault();
 
         const url = link.getAttribute("href");
 
-        // Remove active class from previous link
-        document.querySelectorAll(".nav-link").forEach(function (item) {
-            item.classList.remove("active");
-        });
+        const selectedPage =
+            url === "new_user.php" ? "users.php" : url;
 
-        // Highlight selected link
-        link.classList.add("active");
+        document.querySelectorAll(".sidebar .nav-link")
+            .forEach(item => {
 
-        // Load selected page
+                let href = item.getAttribute("href");
+
+                if (href === "test-pages/users.php") {
+                    href = "users.php";
+                }
+
+                item.classList.toggle(
+                    "active",
+                    href === selectedPage
+                );
+
+            });
+
         loadPage(url);
+
     });
 
-    // Handle AJAX form submissions
-document.addEventListener("submit", async function (event) {
+    window.loadCRMPage = loadPage;
 
-    const form = event.target;
-
-    if (!form.matches(".ajax-form")) {
-        return;
-    }
-
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    const messageBox = document.getElementById("form-message");
-    const submitButton = form.querySelector('[type="submit"]');
-
-    if (!messageBox) {
-        console.error("Form message container is missing.");
-        return;
-    }
-
-    if (submitButton) {
-        submitButton.disabled = true;
-    }
-
-    messageBox.className = "";
-    messageBox.textContent = "Processing...";
-
-    try {
-
-        const response = await fetch(form.action, {
-            method: "POST",
-            body: formData
-        });
-
-        const result = await response.json();
-
-        if (response.ok && result.success) {
-
-            messageBox.className = "success";
-            messageBox.textContent = result.message;
-
-            form.reset();
-
-        } else {
-
-            messageBox.className = "error";
-            messageBox.textContent =
-                result.message || "Submission failed.";
-
-        }
-
-    } catch (error) {
-
-        messageBox.className = "error";
-        messageBox.textContent = "Unable to submit the form.";
-
-        console.error(error);
-
-    } finally {
-
-        if (submitButton) {
-            submitButton.disabled = false;
-        }
-
-    }
-
-});
-    loadPage("test-pages/dashboard.php");
+    loadPage("dashboard");
 
 });

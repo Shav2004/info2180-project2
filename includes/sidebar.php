@@ -2,28 +2,28 @@
     <nav>
         <ul>
             <li>
-                <a href="test-pages/dashboard.php"
-                   class="nav-link active">
+                <a href="dashboard" class="nav-link active">
                     Home
                 </a>
             </li>
 
             <li>
-                <a href="test-pages/new-contact.php"
-                   class="nav-link">
+                <a href="new-contact" class="nav-link">
                     New Contact
                 </a>
             </li>
 
-            <li>
-                <a href="test-pages/users.php"
-                   class="nav-link">
-                    Users
-                </a>
-            </li>
+            <?php if (($_SESSION['user_role'] ?? '') === 'Admin'): ?>
+                <li>
+                    <a href="users.php" class="nav-link">
+                        Users
+                    </a>
+                </li>
+            <?php endif; ?>
 
             <li>
-                <a href="#" onclick="event.preventDefault(); alert('Logout is not implemented yet.');">
+                <a href="api/logout.php" id="sidebar-logout-link"
+                   onclick="event.preventDefault(); fetch('api/logout.php', {method: 'POST'}).finally(() => {window.location.href = 'login.php';});">
                     Logout
                 </a>
             </li>

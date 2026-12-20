@@ -1,30 +1,44 @@
-# info2180-project2
-Dolphin CRM - INFO2180 Group Project
+# INFO2180 Project 2 – Dolphin CRM
 
-## Shared Interface and Integration
-The shared interface, CSS styling, AJAX navigation and form submission functionality have been implemented.
+Dolphin CRM is a web-based Customer Relationship Management
+system that allows users to manage contacts, assign contacts
+and record notes about customer interactions.
 
-### Project Structure
-- `index.php` – Main application layout.
-- `assets/` – Shared CSS and JavaScript files.
-- `includes/` – Header and sidebar.
-- `config/` – Database configuration.
-- `auth/` – Login and logout.
-- `users/` – User management.
-- `contacts/` – Dashboard and new contacts.
-- `details/` – Contact details and notes.
-- `test-pages/` – Temporary testing files.
+## Group Members
 
-### Development Guidelines
-- Work on your assigned Git branch.
-- Use the shared CSS for consistent styling.
-- Use the `nav-link` class for AJAX navigation.
-- Use the `ajax-form` class for AJAX form submissions.
-- Include a `form-message` container for feedback.
-- PHP form handlers should return JSON with `success` and `message`.
-- Validate user inputs and use prepared SQL statements.
-- Ensure protected pages check authentication and user permissions.
-- Do not duplicate the header or sidebar.
-- Commit and push your changes regularly.
+- Tariq Dacres – Database and Authentication
+- Jayden Wright – User Management
+- Lawrey Layne – Dashboard and Contact Management
+- Liam Elliott – Contact Details and Notes
+- Shavane Davis – Shared Interface, AJAX and System Integration
 
-The temporary test pages will be removed once all members complete their features and the system is fully integrated.
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript (AJAX and Fetch API)
+- PHP
+- MySQL
+
+## Installation
+
+1. Clone the repository into the XAMPP htdocs directory.
+2. Start Apache and MySQL using XAMPP.
+3. Open phpMyAdmin and import schema.sql.
+4. Update config/db.php if your database credentials differ.
+5. Open http://localhost/info2180-project2/ in your browser.
+
+## Default Administrator Login
+
+- Email: admin@project2.com
+- Password: password123
+
+## Features
+
+- User authentication and session management
+- Administrator-only user management
+- Contact creation and filtering
+- Contact assignment
+- Contact type switching
+- Adding and viewing notes
+- AJAX-based navigation and form submissions

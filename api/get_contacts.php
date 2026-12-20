@@ -42,6 +42,6 @@ try {
     ]);
     }catch (PDOException $e) {
        http_response_code(500);
-       echo json_encode(["success " => false, "error" => "Failed to load contacts."]);
+       echo json_encode(["success" => false, "error" => "Failed to load contacts."]);
 
 }

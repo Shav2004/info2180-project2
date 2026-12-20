@@ -4,23 +4,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function loadPage(url) {
 
-        if (url === "dashboard" ||
-            url === "test-pages/dashboard.php") {
+        if (url === "dashboard") {
 
             loadDashboard("#main-content");
             return;
         }
 
-        if (url === "new-contact" ||
-            url === "test-pages/new-contact.php") {
+        if (url === "new-contact") {
 
             loadNewContactForm("#main-content");
             return;
         }
 
-        if (url === "test-pages/users.php") {
-            url = "users.php";
-        }
 
         mainContent.innerHTML = "<p>Loading...</p>";
 
@@ -80,9 +75,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 let href = item.getAttribute("href");
 
-                if (href === "test-pages/users.php") {
-                    href = "users.php";
-                }
 
                 item.classList.toggle(
                     "active",

@@ -59,7 +59,7 @@ if($assignedTo == "" || !ctype_digit($assignedTo)) {
 
 if(!empty($errors)) {
     http_response_code(400);
-    echo json_encode(["success" => false, "error" => $errors]);
+    echo json_encode(["success" => false, "errors" => $errors]);
     exit;
 }
 

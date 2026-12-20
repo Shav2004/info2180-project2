@@ -110,3 +110,36 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+async function loadContactDetails(contactId) {
+
+    const container = document.getElementById("main-content");
+
+    container.innerHTML = "<p>Loading contact details...</p>";
+
+    try {
+
+        const response = await fetch(
+            "details/contact-details.php?id=" +
+            encodeURIComponent(contactId)
+        );
+
+        if (response.status === 401) {
+            window.location.href = "login.php";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load contact details.");
+        }
+
+        container.innerHTML = await response.text();
+
+    } catch (error) {
+
+        container.innerHTML =
+            '<div class="error">Unable to load contact details.</div>';
+
+        console.error(error);
+    }
+}

@@ -19,7 +19,7 @@ $userRole = htmlspecialchars($_SESSION['user_role'] ?? 'Member', ENT_QUOTES, 'UT
     <script src="assets/js/users.js?v=2" defer></script>
     <script src="assets/js/app.js?v=2" defer></script>
     <link rel="stylesheet" href="assets/css/details.css">
-    <script src="assets/js/details.js" defer></script>
+    <script src="assets/js/details.js?v=2" defer></script>
 </head>
 
 <body>
